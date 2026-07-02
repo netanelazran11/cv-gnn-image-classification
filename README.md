@@ -168,6 +168,28 @@ This gap closes substantially on larger images (e.g., STL-10 at 96×96), where s
 
 ---
 
+## Connection to real-world applications
+
+The same GNN building blocks used here for CIFAR-10 directly apply to autonomous driving problems:
+
+**HD Map Data Association (Mobileye REM-style)**  
+In crowdsourced HD mapping, millions of vehicles observe the same road elements (stop signs, lane markings, crossings). The core problem is *data association* — merging observations of the same physical object.
+
+```
+Observation graph ≈ Superpixel graph
+
+Nodes   = vehicle observations    ↔  Nodes   = superpixels
+Features= [GPS, type, heading, conf] ↔  Features= [mean_RGB, centroid]
+Edges   = spatially close + same type ↔  Edges   = region adjacency
+Task    = link prediction (same obj?) ↔  Task    = graph classification
+```
+
+`notebooks/02_hd_map_data_association.ipynb` implements this end-to-end:
+GAT encoder → link prediction head → Union-Find clustering → aggregated map elements.  
+Compared against a DBSCAN baseline, the GNN captures neighbourhood context that pure GPS clustering misses.
+
+---
+
 ## References
 
 - He, K., Zhang, X., Ren, S., & Sun, J. (2016). *Deep Residual Learning for Image Recognition.* CVPR.
