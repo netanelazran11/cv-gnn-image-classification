@@ -1,0 +1,12 @@
+# CNN training configuration
+model: resnet32          # basic | resnet20 | resnet32 | resnet56
+epochs: 200
+lr: 0.1
+batch_size: 128
+wd: 5.0e-4
+dropout: 0.3
+data_root: data
+save_dir: checkpoints/cnn
+log_dir: logs
+seed: 42
+workers: 4
